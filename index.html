@@ -37,18 +37,26 @@ footer{text-align:center;padding:20px 15px 55px;color:#71809b;font:11px Arial,sa
 #journey{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;z-index:0;pointer-events:none;overflow:hidden}
 .journey-stage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;isolation:isolate;background:#080d1c}
 .journey-world{position:absolute;top:0;left:0;width:100%;height:400vh;min-height:2400px;transform:translate3d(0,var(--camera-y,0px),0) scale(var(--camera-scale,1));transform-origin:50% 50%;will-change:transform}
-.journey-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 9%,#b6b9c2 0%,#68758b 4%,transparent 17%),linear-gradient(180deg,#060a17 0%,#101a31 26%,#24364c 54%,#364658 72%,#142332 100%)}
-.journey-sky:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,transparent 0 18%,#07101c66 70%),linear-gradient(180deg,transparent 65%,#0a121d99)}
-.journey-moon{position:absolute;top:24vh;left:50%;width:clamp(125px,20vw,245px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 29%,#fffdf1 0%,#e8dfc9 42%,#b9b19e 72%,#817b72 100%);box-shadow:0 0 55px 18px #e8d8b455,0 0 190px 85px #d8d2bf30,0 0 330px 130px #d8d2bf12}
-.journey-moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 68% 35%,#827d7022 0 8%,transparent 9%),radial-gradient(circle at 35% 70%,#8e826c22 0 6%,transparent 7%)}
+.journey-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 8%,#b9c3d1 0%,#73839b 2.5%,#3c4e69 8%,transparent 24%),linear-gradient(180deg,#050914 0%,#0b1428 24%,#172840 48%,#2b3d52 68%,#111d2a 100%)}
+.journey-sky:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,transparent 0 12%,#07101c55 68%),linear-gradient(180deg,#03071322 0%,transparent 42%,#09121c88 100%)}
+.journey-moon{position:absolute;top:24vh;left:50%;width:clamp(125px,20vw,245px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 30% 25%,#fffef2 0%,#eee6d1 35%,#c7c0ae 68%,#827e79 100%);box-shadow:0 0 32px 9px #e8d8b455,0 0 120px 50px #d8d2bf2a,0 0 280px 120px #d8d2bf14;overflow:hidden}
+.journey-moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 65% 28%,#77786f33 0 5%,transparent 6%),radial-gradient(ellipse at 28% 62%,#77786f2a 0 8%,transparent 9%),radial-gradient(ellipse at 70% 72%,#77786f22 0 11%,transparent 12%),radial-gradient(ellipse at 44% 42%,#fff9e044 0 4%,transparent 5%),linear-gradient(115deg,transparent 35%,#514f4c28 100%);box-shadow:inset -18px -5px 25px #353c4933}
 .journey-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 12%,#fff 50%,transparent 70%),radial-gradient(1px 1px at 82% 18%,#fff 50%,transparent 70%),radial-gradient(2px 2px at 72% 42%,#fff 50%,transparent 70%),radial-gradient(1px 1px at 22% 52%,#fff 50%,transparent 70%),radial-gradient(1px 1px at 91% 63%,#fff 50%,transparent 70%),radial-gradient(1px 1px at 46% 34%,#fff 50%,transparent 70%);background-size:370px 420px;opacity:.8}
 .journey-stars:after{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 80%,#fff 50%,transparent 70%),radial-gradient(2px 2px at 65% 72%,#fff 50%,transparent 70%),radial-gradient(1px 1px at 88% 91%,#fff 50%,transparent 70%);background-size:290px 360px;opacity:.6}
-.journey-cloud{position:absolute;left:-25%;width:150%;height:24vh;border-radius:50%;filter:blur(34px);background:linear-gradient(90deg,transparent,#aeb9c233 45%,#d6d4ce22 55%,transparent)}
-.cloud-one{top:105vh;transform:rotate(-8deg)}.cloud-two{top:175vh;transform:translateX(12%) rotate(7deg);opacity:.75}
+.journey-cloud{position:absolute;left:-30%;width:160%;height:28vh;border-radius:50%;filter:blur(25px);background:radial-gradient(ellipse at 50% 55%,#d2d8df55 0%,#aebdcd35 28%,#8295ad18 55%,transparent 74%);opacity:.82}
+.cloud-one{top:105vh;transform:rotate(-8deg)}.cloud-two{top:175vh;transform:translateX(12%) rotate(7deg);opacity:.68}
+.journey-cloud:after{content:"";position:absolute;inset:-20% 5%;border-radius:50%;background:radial-gradient(ellipse at 30% 50%,#d9e0e933 0 10%,transparent 40%),radial-gradient(ellipse at 65% 35%,#c7d1df2b 0 12%,transparent 44%);filter:blur(18px)}
 .journey-ridge{position:absolute;left:-18%;width:136%;height:62vh;border-radius:50% 50% 0 0}
-.ridge-far{top:220vh;background:linear-gradient(180deg,#687487 0%,#35465a 38%,#1a2a3b 100%);transform:rotate(-5deg);box-shadow:0 -35px 100px #aeb8c21c}
-.ridge-near{top:258vh;background:linear-gradient(180deg,#40534f 0%,#1d3434 50%,#0c1b24 100%);transform:rotate(4deg);box-shadow:0 -24px 80px #d8d0b022}
-.journey-hill{position:absolute;top:292vh;left:-25%;width:150%;height:120vh;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0%,#63705b 0%,#35483f 25%,#1b302f 55%,#0b1720 85%);box-shadow:0 -25px 90px #d8d0b033}
+.ridge-far{top:220vh;background:linear-gradient(180deg,#66768a 0%,#46576b 20%,#26384b 58%,#17283a 100%);transform:rotate(-5deg);box-shadow:0 -35px 100px #aeb8c21c}
+.ridge-far:before{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(165deg,transparent 30%,#aab6c522 31%,transparent 32%),linear-gradient(20deg,transparent 48%,#aab6c51b 49%,transparent 50%);clip-path:polygon(0 60%,12% 28%,20% 46%,34% 5%,45% 42%,59% 12%,72% 50%,87% 20%,100% 58%,100% 100%,0 100%)}
+.ridge-near{top:258vh;background:linear-gradient(180deg,#40534f 0%,#263e3a 22%,#142b2c 62%,#0a1a23 100%);transform:rotate(4deg);box-shadow:0 -24px 80px #d8d0b022}
+.ridge-near:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 18%,#9ca88b22,transparent 32%),radial-gradient(ellipse at 80% 25%,#9ca88b1a,transparent 34%);border-radius:inherit}
+.journey-hill{position:absolute;top:292vh;left:-25%;width:150%;height:120vh;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0%,#68765c 0%,#405448 15%,#263e38 35%,#142b2b 62%,#08151e 88%);box-shadow:0 -25px 90px #d8d0b033}
+.journey-hill:before,.journey-hill:after{content:"";position:absolute;top:4%;width:34%;height:48%;border-radius:50%;background:radial-gradient(ellipse,#1c302a 0%,#10231f 58%,transparent 72%);filter:blur(9px)}
+.journey-hill:before{left:1%}.journey-hill:after{right:2%}
+.journey-hill{background-image:radial-gradient(ellipse at 50% 2%,#b8b08a22,transparent 36%),radial-gradient(ellipse at 50% 12%,#6f805f66,transparent 38%),linear-gradient(180deg,#405448,#08151e 88%)}
+.journey-hill .tree-line{position:absolute;inset:0}
+.journey-hill:after{box-shadow:0 0 45px #050d12}
 .journey-hill:before,.journey-hill:after{content:"";position:absolute;top:7%;width:28%;height:38%;border-radius:50%;background:#142b29;filter:blur(12px)}
 .journey-hill:before{left:4%}.journey-hill:after{right:5%}
 .couple{position:absolute;top:320vh;left:50%;width:230px;height:190px;transform:translateX(-50%);filter:drop-shadow(0 0 26px #f4dba944)}
@@ -72,7 +80,7 @@ section{background:transparent;text-shadow:0 2px 18px #030711aa}
 <body><div id="journey" aria-hidden="true"><div class="journey-stage"><div class="journey-world" id="journey-world"><div class="journey-sky"></div><div class="journey-stars"></div><div class="journey-moon"></div><div class="journey-cloud cloud-one"></div><div class="journey-cloud cloud-two"></div><div class="journey-ridge ridge-far"></div><div class="journey-ridge ridge-near"></div><div class="journey-hill"></div><div class="couple"><div class="person left"></div><div class="person right"></div></div></div></div></div><div id="stars" aria-hidden="true"></div>
 <main>
 <section id="intro">
- <div class="moon reveal"></div><div class="eyebrow reveal">A little note before the new year</div>
+ <div class="eyebrow reveal">A little note before the new year</div>
  <h1 class="reveal">For <span class="gold">Swara</span></h1>
  <p class="reveal">Before the year turns a page, there's something I wanted you to know.</p>
  <button class="reveal" id="begin">Take a little journey</button>
