@@ -42,6 +42,7 @@ footer{text-align:center;padding:20px 15px 55px;color:#71809b;font:11px Arial,sa
  <p class="reveal">Before the year turns a page, there's something I wanted you to know.</p>
  <button class="reveal" id="begin">Take a little journey</button>
  <div class="small reveal" style="margin-top:22px">A few words, just for you · 2027</div>
+ <div id="music-player" aria-hidden="true"></div>
 </section>
 <section>
  <div class="eyebrow reveal">01 · A thought</div><h2 class="reveal">Some people make<br><span class="gold">ordinary days brighter.</span></h2>
@@ -80,6 +81,19 @@ let seed=2027;function random(){seed=(seed*16807)%2147483647;return(seed-1)/2147
 for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=(random()*100)+'%';s.style.top=(random()*100)+'%';s.style.animationDelay=(random()*5)+'s';s.style.animationDuration=(3+random()*5)+'s';starRoot.appendChild(s)}
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.16});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.getElementById('begin').addEventListener('click',()=>document.querySelectorAll('section')[1].scrollIntoView({behavior:'smooth'}));
+document.getElementById('begin').addEventListener('click',()=>{
+ const player=document.getElementById('music-player');
+ if(!player.dataset.started){
+  const frame=document.createElement('iframe');
+  frame.title='Perfect instrumental soundtrack';
+  frame.width='200';frame.height='200';
+  frame.allow='autoplay; encrypted-media; picture-in-picture';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.src='https://www.youtube-nocookie.com/embed/bOOsfqA6mxc?autoplay=1&playsinline=1&controls=0&loop=1&playlist=bOOsfqA6mxc&modestbranding=1';
+  frame.style='position:fixed;left:-220px;bottom:0;border:0;opacity:0;pointer-events:none';
+  player.appendChild(frame);player.dataset.started='true';
+ }
+ document.querySelectorAll('section')[1].scrollIntoView({behavior:'smooth'});
+});
 document.getElementById('again').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script></body></html>
