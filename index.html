@@ -84,14 +84,15 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 document.getElementById('begin').addEventListener('click',()=>{
  const player=document.getElementById('music-player');
  if(!player.dataset.started){
-  const frame=document.createElement('iframe');
-  frame.title='Perfect instrumental soundtrack';
-  frame.width='200';frame.height='200';
-  frame.allow='autoplay; encrypted-media; picture-in-picture';
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src='https://www.youtube-nocookie.com/embed/bOOsfqA6mxc?autoplay=1&playsinline=1&controls=0&loop=1&playlist=bOOsfqA6mxc&modestbranding=1';
-  frame.style='position:fixed;left:-220px;bottom:0;border:0;opacity:0;pointer-events:none';
-  player.appendChild(frame);player.dataset.started='true';
+  const audio=document.createElement('audio');
+  audio.id='journey-audio';
+  audio.src='perfect-instrumental.mp3';
+  audio.preload='auto';
+  audio.loop=true;
+  audio.volume=0.42;
+  player.appendChild(audio);
+  player.dataset.started='true';
+  audio.play().catch(()=>{player.dataset.started='';audio.remove();});
  }
  document.querySelectorAll('section')[1].scrollIntoView({behavior:'smooth'});
 });
