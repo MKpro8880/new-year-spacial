@@ -53,9 +53,24 @@ section{background:transparent;text-shadow:0 2px 18px #030711aa}
 @media(max-width:600px){.journey-image{object-position:50% 50%}}
 @media(prefers-reduced-motion:reduce){.journey-world{will-change:auto}.shooting-star{animation:none;opacity:0}}
 
+
+/* New Year midnight unlock screen */
+#countdown-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 35%,#1b2a48 0%,#0b1224 48%,#050914 100%);color:var(--cream)}
+#countdown-gate .gate-inner{width:min(560px,100%)}
+#countdown-gate .gate-kicker{font:11px/1.7 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+#countdown-gate h1{font-size:clamp(38px,9vw,68px);margin:24px 0 12px}
+#countdown-gate .gate-copy{font-size:clamp(16px,3vw,19px);line-height:1.8;color:#cbd4e5}
+#countdown-clock{display:flex;justify-content:center;gap:clamp(10px,3vw,24px);margin:38px 0 18px}
+#countdown-clock .time-part{min-width:58px}
+#countdown-clock strong{display:block;font:clamp(30px,7vw,48px)/1.1 Georgia,serif;color:#f3dfb5;font-weight:400;font-variant-numeric:tabular-nums}
+#countdown-clock span{display:block;margin-top:9px;font:9px Arial,sans-serif;letter-spacing:.18em;color:#9eabc2;text-transform:uppercase}
+#countdown-gate .gate-foot{font:10px Arial,sans-serif;letter-spacing:.14em;color:#8190aa;margin-top:30px}
+body:not(.unlocked)>main,body:not(.unlocked)>footer,body:not(.unlocked)>#journey,body:not(.unlocked)>#stars,body:not(.unlocked)>#wish-shower{visibility:hidden}
+body.unlocked #countdown-gate{display:none}
+
 </style>
 </head>
-<body><div id="journey" aria-hidden="true"><div class="journey-stage"><div class="journey-world" id="journey-world"><img class="journey-image" src="image_e84477a6.jpg" alt=""></div></div></div><div id="stars" aria-hidden="true"></div>
+<body><div id="countdown-gate" role="status" aria-live="polite"><div class="gate-inner"><div class="gate-kicker">A little surprise is waiting</div><h1>Almost <span class="gold">2027</span></h1><p class="gate-copy">Some moments are worth waiting for.<br>This little journey opens when the new year begins.</p><div id="countdown-clock"><div class="time-part"><strong id="cd-hours">00</strong><span>Hours</span></div><div class="time-part"><strong id="cd-minutes">00</strong><span>Minutes</span></div><div class="time-part"><strong id="cd-seconds">00</strong><span>Seconds</span></div></div><div class="gate-foot">OPENS AT MIDNIGHT · INDIA TIME</div></div></div><div id="journey" aria-hidden="true"><div class="journey-stage"><div class="journey-world" id="journey-world"><img class="journey-image" src="image_e84477a6.jpg" alt=""></div></div></div><div id="stars" aria-hidden="true"></div>
 <main>
 <section id="intro">
  <div class="eyebrow reveal">A little note before the new year</div>
@@ -101,6 +116,29 @@ section{background:transparent;text-shadow:0 2px 18px #030711aa}
 <div id="wish-shower" aria-hidden="true"></div>
 <footer>MADE WITH A LITTLE EXTRA THOUGHT ✦</footer>
 <script>
+// Lock the main experience until midnight in India (IST), then reveal it automatically.
+const unlockAt=new Date('2027-01-01T00:00:00+05:30').getTime();
+const countdownGate=document.getElementById('countdown-gate');
+function updateNewYearCountdown(){
+ const remaining=unlockAt-Date.now();
+ if(remaining<=0){
+  document.body.classList.add('unlocked');
+  if(countdownGate)countdownGate.setAttribute('aria-hidden','true');
+  return;
+ }
+ const hours=Math.floor(remaining/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
+ document.getElementById('cd-hours').textContent=String(hours).padStart(2,'0');
+ document.getElementById('cd-minutes').textContent=String(minutes).padStart(2,'0');
+ document.getElementById('cd-seconds').textContent=String(seconds).padStart(2,'0');
+}
+updateNewYearCountdown();
+const countdownInterval=window.setInterval(()=>{
+ updateNewYearCountdown();
+ if(Date.now()>=unlockAt)window.clearInterval(countdownInterval);
+},250);
+
 const starRoot=document.getElementById('stars');
 let seed=2027;function random(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
 for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=(random()*100)+'%';s.style.top=(random()*100)+'%';s.style.animationDelay=(random()*5)+'s';s.style.animationDuration=(3+random()*5)+'s';starRoot.appendChild(s)}
