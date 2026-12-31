@@ -48,7 +48,7 @@ section{background:transparent;text-shadow:0 2px 18px #030711aa}
 .shooting-star::before{content:"";position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 5px 2px #fff,0 0 13px 5px rgba(255,225,164,.9)}
 .shooting-star::after{content:"";position:absolute;left:2px;top:0;width:150px;height:2px;transform:scaleX(0);transform-origin:left center;border-radius:100%;background:linear-gradient(90deg,#fff,rgba(255,239,202,.85) 8%,rgba(255,224,160,.18) 55%,transparent);filter:drop-shadow(0 0 4px rgba(255,226,170,.9));animation:meteor-trail .34s ease-out .08s forwards}
 @keyframes meteor-trail{to{transform:scaleX(1)}}
-@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0)}8%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate3d(var(--travel-x),var(--travel-y),0)}}
+@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--star-rotation))}8%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate3d(var(--travel-x),var(--travel-y),0) rotate(var(--star-rotation))}}
 @media(prefers-reduced-motion:reduce){.shooting-star{animation-duration:.5s}.shooting-star::after{animation-duration:.15s}}
 @media(max-width:600px){.journey-image{object-position:50% 50%}}
 @media(prefers-reduced-motion:reduce){.journey-world{will-change:auto}.shooting-star{animation:none;opacity:0}}
@@ -153,6 +153,8 @@ document.getElementById('again').addEventListener('click',()=>{
  const distance=window.innerWidth*0.68;
  star.style.setProperty('--travel-x',(-Math.cos(angle)*distance)+'px');
  star.style.setProperty('--travel-y',(Math.sin(angle)*distance)+'px');
+ // Rotate the whole meteor so its tail sits diagonally behind the moving head.
+ star.style.setProperty('--star-rotation',(-angle*180/Math.PI)+'deg');
  shower.appendChild(star);
  window.setTimeout(()=>star.remove(),1450);
 });
