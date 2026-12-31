@@ -48,7 +48,7 @@ section{background:transparent;text-shadow:0 2px 18px #030711aa}
 .shooting-star::before{content:"";position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 5px 2px #fff,0 0 13px 5px rgba(255,225,164,.9)}
 .shooting-star::after{content:"";position:absolute;right:2px;top:0;width:150px;height:2px;transform:scaleX(0);transform-origin:right center;border-radius:100%;background:linear-gradient(90deg,transparent,rgba(255,224,160,.08) 48%,rgba(255,239,202,.85) 92%,#fff);filter:drop-shadow(0 0 4px rgba(255,226,170,.9));animation:meteor-trail .34s ease-out .08s forwards}
 @keyframes meteor-trail{to{transform:scaleX(1)}}
-@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0)}8%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate3d(70vw,10px,0)}}
+@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0)}8%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate3d(var(--travel-x),var(--travel-y),0)}}
 @media(prefers-reduced-motion:reduce){.shooting-star{animation-duration:.5s}.shooting-star::after{animation-duration:.15s}}
 @media(max-width:600px){.journey-image{object-position:50% 50%}}
 @media(prefers-reduced-motion:reduce){.journey-world{will-change:auto}.shooting-star{animation:none;opacity:0}}
