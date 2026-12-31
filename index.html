@@ -145,8 +145,13 @@ document.getElementById('again').addEventListener('click',()=>{
  const star=document.createElement('i');
  star.className='shooting-star';
  // Pick a fresh launch point on every tap, keeping the meteor inside the sky.
- star.style.left=(4+Math.random()*24)+'%';
- star.style.top=(7+Math.random()*58)+'%';
+ star.style.left=(66+Math.random()*28)+'%';
+ star.style.top=(5+Math.random()*48)+'%';
+ // Random diagonal angle, always travelling down and towards the left.
+ const angle=(20+Math.random()*30)*Math.PI/180;
+ const distance=window.innerWidth*0.82;
+ star.style.setProperty('--travel-x',(-Math.cos(angle)*distance)+'px');
+ star.style.setProperty('--travel-y',(Math.sin(angle)*distance)+'px');
  shower.appendChild(star);
  window.setTimeout(()=>star.remove(),1450);
 });
