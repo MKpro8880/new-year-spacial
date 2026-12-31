@@ -147,10 +147,10 @@ document.getElementById('again').addEventListener('click',()=>{
  // Pick a fresh launch point on every tap, keeping the meteor inside the sky.
  star.style.left=(72+Math.random()*20)+'%';
  // Keep the complete flight in the upper sky, well clear of the couple.
- star.style.top=(5+Math.random()*18)+'%';
+ star.style.top=(3+Math.random()*8)+'%';
  // Random gentle diagonal angle, always travelling down and towards the left.
- const angle=(12+Math.random()*13)*Math.PI/180;
- const distance=window.innerWidth*0.75;
+ const angle=(32+Math.random()*13)*Math.PI/180;
+ const distance=window.innerWidth*0.68;
  star.style.setProperty('--travel-x',(-Math.cos(angle)*distance)+'px');
  star.style.setProperty('--travel-y',(Math.sin(angle)*distance)+'px');
  shower.appendChild(star);
