@@ -1,200 +1,51 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d1c">
-<meta name="description" content="A little New Year note for Swara.">
-<title>A Little More Than a New Year Wish</title>
+<title>Almost 2027 · A little surprise</title>
 <style>
-:root{--night:#080d1c;--blue:#111d36;--gold:#e8cf9b;--cream:#f5efdf;--muted:#aab4c8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 15%,#24395b66,transparent 55%),radial-gradient(ellipse at 80% 80%,#8b70451c,transparent 40%);z-index:-2}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
-.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff2ce;opacity:.35;animation:twinkle 4s ease-in-out infinite alternate}
-@keyframes twinkle{to{opacity:.95;transform:scale(1.8)}}
-main{width:min(760px,calc(100% - 36px));margin:auto}
-section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 8px;position:relative}
-.eyebrow{font:11px/1.6 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-h1,h2,p{font-weight:400}h1{font-size:clamp(43px,9vw,82px);line-height:1.04;letter-spacing:-.045em;margin:24px 0}
-h2{font-size:clamp(34px,7vw,57px);line-height:1.12;margin:18px 0 26px}
-p{font-size:clamp(17px,3vw,20px);line-height:1.9;color:#d6dbea;max-width:590px;margin:10px auto}
+:root{--gold:#e8cf9b;--cream:#f5efdf}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 28%,#243653 0%,#111d36 34%,#080d1c 72%,#050914 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;text-align:center}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#ffffff0b,transparent 55%)}
+.gate{position:relative;width:min(560px,100%);padding:34px 12px}
+.kicker{font:11px/1.7 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(42px,10vw,72px);font-weight:400;letter-spacing:-.04em;margin:25px 0 14px}
 .gold{color:var(--gold);font-style:italic}
-.small{font:12px/1.8 Arial,sans-serif;letter-spacing:.08em;color:var(--muted)}
-button{margin-top:34px;padding:14px 24px;border:1px solid #d8c18b88;border-radius:40px;background:#ffffff08;color:var(--cream);font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s}
-button:hover{background:#d8c18b20;border-color:var(--gold);transform:translateY(-2px)}
-#intro{min-height:100svh}.moon{width:94px;height:94px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8df,#d9c69c 48%,#9d8a68 75%);box-shadow:0 0 55px #e5cf9b45,0 0 120px #e5cf9b18;margin-bottom:28px}
-.rule{height:1px;width:65px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
-.note{padding:clamp(25px,6vw,54px);border:1px solid #d8c18b35;background:linear-gradient(145deg,#ffffff0b,#ffffff03);box-shadow:0 25px 90px #0005;max-width:650px;width:100%;position:relative}
-.note:before{content:"";position:absolute;inset:9px;border:1px solid #d8c18b15;pointer-events:none}
-.note p{font-size:clamp(17px,3vw,19px)}
-.final-line{font-size:clamp(31px,6.5vw,54px);line-height:1.35;color:#f2dfb9;font-style:italic;max-width:680px}
-.signature{margin-top:36px;color:var(--muted);font:12px Arial,sans-serif;letter-spacing:.12em}
-footer{text-align:center;padding:20px 15px 55px;color:#71809b;font:11px Arial,sans-serif;letter-spacing:.12em}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}.reveal.visible{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-/* Full-page cinematic moonlit drone background */
-#journey{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;z-index:0;pointer-events:none;overflow:hidden}
-.journey-stage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;isolation:isolate;background:#080d1c}
-.journey-world{position:absolute;inset:0;width:100%;height:100%;transform:translate3d(0,var(--camera-y,0px),0) scale(var(--camera-scale,1));transform-origin:50% 50%;will-change:transform;background:#07101d}
-.journey-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:brightness(.78) saturate(.88)}
-.journey-world:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03091633 0%,transparent 30%,transparent 70%,#06101a55 100%);pointer-events:none}
-main,footer{position:relative;z-index:2}
-section{background:transparent;text-shadow:0 2px 18px #030711aa}
-#intro{background:radial-gradient(ellipse at 50% 48%,#08101d55,transparent 68%)}
-.note{backdrop-filter:blur(10px);background:linear-gradient(145deg,#111a2b88,#0b122088);border-color:#d8c18b55}
-#wish-shower{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
-.shooting-star{position:absolute;width:1px;height:1px;opacity:0;transform:none;animation:meteor-flight 1.25s cubic-bezier(.18,.62,.32,1) forwards}
-.shooting-star::before{content:"";position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 5px 2px #fff,0 0 13px 5px rgba(255,225,164,.9)}
-.shooting-star::after{content:"";position:absolute;left:2px;top:0;width:150px;height:2px;transform:scaleX(0);transform-origin:left center;border-radius:100%;background:linear-gradient(90deg,#fff,rgba(255,239,202,.85) 8%,rgba(255,224,160,.18) 55%,transparent);filter:drop-shadow(0 0 4px rgba(255,226,170,.9));animation:meteor-trail .34s ease-out .08s forwards}
-@keyframes meteor-trail{to{transform:scaleX(1)}}
-@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--star-rotation))}8%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate3d(var(--travel-x),var(--travel-y),0) rotate(var(--star-rotation))}}
-@media(prefers-reduced-motion:reduce){.shooting-star{animation-duration:.5s}.shooting-star::after{animation-duration:.15s}}
-@media(max-width:600px){.journey-image{object-position:50% 50%}}
-@media(prefers-reduced-motion:reduce){.journey-world{will-change:auto}.shooting-star{animation:none;opacity:0}}
-
-
-/* New Year midnight unlock screen */
-#countdown-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 35%,#1b2a48 0%,#0b1224 48%,#050914 100%);color:var(--cream)}
-#countdown-gate .gate-inner{width:min(560px,100%)}
-#countdown-gate .gate-kicker{font:11px/1.7 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-#countdown-gate h1{font-size:clamp(38px,9vw,68px);margin:24px 0 12px}
-#countdown-gate .gate-copy{font-size:clamp(16px,3vw,19px);line-height:1.8;color:#cbd4e5}
-#countdown-clock{display:flex;justify-content:center;gap:clamp(10px,3vw,24px);margin:38px 0 18px}
-#countdown-clock .time-part{min-width:58px}
-#countdown-clock strong{display:block;font:clamp(30px,7vw,48px)/1.1 Georgia,serif;color:#f3dfb5;font-weight:400;font-variant-numeric:tabular-nums}
-#countdown-clock span{display:block;margin-top:9px;font:9px Arial,sans-serif;letter-spacing:.18em;color:#9eabc2;text-transform:uppercase}
-#countdown-gate .gate-foot{font:10px Arial,sans-serif;letter-spacing:.14em;color:#8190aa;margin-top:30px}
-body:not(.unlocked)>main,body:not(.unlocked)>footer,body:not(.unlocked)>#journey,body:not(.unlocked)>#stars,body:not(.unlocked)>#wish-shower{visibility:hidden}
-body.unlocked #countdown-gate{display:none}
-
+.copy{font-size:clamp(16px,3.5vw,19px);line-height:1.85;color:#cbd4e5;margin:0 auto;max-width:430px}
+.clock{display:flex;justify-content:center;gap:clamp(14px,4vw,30px);margin:42px 0 18px}
+.unit{min-width:65px}
+.unit strong{display:block;font-size:clamp(34px,8vw,52px);font-weight:400;font-variant-numeric:tabular-nums;color:#f3dfb5}
+.unit span{display:block;margin-top:8px;font:9px Arial,sans-serif;letter-spacing:.18em;color:#9eabc2;text-transform:uppercase}
+.foot{margin-top:32px;font:10px Arial,sans-serif;letter-spacing:.16em;color:#8190aa}
 </style>
 </head>
-<body><div id="countdown-gate" role="status" aria-live="polite"><div class="gate-inner"><div class="gate-kicker">A little surprise is waiting</div><h1>Almost <span class="gold">2027</span></h1><p class="gate-copy">Some moments are worth waiting for.<br>This little journey opens when the new year begins.</p><div id="countdown-clock"><div class="time-part"><strong id="cd-hours">00</strong><span>Hours</span></div><div class="time-part"><strong id="cd-minutes">00</strong><span>Minutes</span></div><div class="time-part"><strong id="cd-seconds">00</strong><span>Seconds</span></div></div><div class="gate-foot">OPENS AT MIDNIGHT · INDIA TIME</div></div></div><div id="journey" aria-hidden="true"><div class="journey-stage"><div class="journey-world" id="journey-world"><img class="journey-image" src="image_e84477a6.jpg" alt=""></div></div></div><div id="stars" aria-hidden="true"></div>
-<main>
-<section id="intro">
- <div class="eyebrow reveal">A little note before the new year</div>
- <h1 class="reveal">For <span class="gold">Swara</span></h1>
- <p class="reveal">Before the year turns a page, there's something I wanted you to know.</p>
- <button class="reveal" id="begin">Take a little journey</button>
- <div class="small reveal" style="margin-top:22px">A few words, just for you · 2027</div>
- <div id="music-player" aria-hidden="true"></div>
-</section>
-
-
-
-<section>
- <div class="eyebrow reveal">01 · A thought</div><h2 class="reveal">Some people make<br><span class="gold">ordinary days brighter.</span></h2>
- <div class="rule reveal"></div>
- <p class="reveal">They don't have to do anything extraordinary. Sometimes it's just a conversation, a silly moment, or a reason to smile when you least expect it.</p>
- <p class="reveal">And somewhere along the way, you realise that knowing them has made your days a little more special.</p>
-</section>
-<section>
- <div class="eyebrow reveal">02 · Something I appreciate</div><h2 class="reveal">The little things<br><span class="gold">are never really little.</span></h2>
- <p class="reveal">From the random talks to the laughs, from the tiny everyday moments to the memories we'll probably look back on someday — I'm genuinely glad we've shared them.</p>
- <p class="reveal">I'm grateful our paths crossed back in 9th, and that this friendship has been part of my story since then.</p>
-</section>
-<section>
- <div class="eyebrow reveal">03 · A tiny secret</div><h2 class="reveal">Some smiles have<br><span class="gold">a favourite reason.</span></h2>
- <p class="reveal">Sometimes I catch myself smiling at the smallest things because they remind me of you.</p>
- <p class="reveal">Maybe I don't always say it, but you have become someone I look forward to talking to — a little more than you might guess.</p>
-</section>
-<section>
- <div class="eyebrow reveal">04 · For the year ahead</div><h2 class="reveal">I hope 2027 is<br><span class="gold">kind to you.</span></h2>
- <p class="reveal">I hope it brings you the happiness you deserve, the courage to chase every dream, people who make you feel valued, and countless reasons to smile.</p>
- <p class="reveal">And I hope we get to make a few more memories along the way. No matter how busy life gets, I hope we never lose the ease of being ourselves around each other.</p>
-</section>
-<section>
- <div class="eyebrow reveal">One last thing · Happy New Year</div>
- <div class="rule reveal"></div>
- <div class="final-line reveal">If 2026 gave me one beautiful thing, it was another year of knowing you.</div>
- <div class="signature reveal">HAPPY NEW YEAR, SWARA ✦ 2027</div>
- <p class="small reveal" style="margin-top:34px">Here's to new beginnings, little joys, and more memories.</p>
- <button id="again" class="reveal">Make a wish ✨</button>
-</section>
+<body>
+<main class="gate">
+<div class="kicker">A little surprise is waiting</div>
+<h1>Almost <span class="gold">2027</span></h1>
+<p class="copy">Some moments are worth waiting for.<br>This little journey opens when the new year begins.</p>
+<div class="clock" aria-live="off">
+<div class="unit"><strong id="hours">00</strong><span>Hours</span></div>
+<div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+<div class="unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+</div>
+<div class="foot">OPENS AT MIDNIGHT · INDIA TIME</div>
 </main>
-<div id="wish-shower" aria-hidden="true"></div>
-<footer>MADE WITH A LITTLE EXTRA THOUGHT ✦</footer>
 <script>
-// Lock the main experience until midnight in India (IST), then reveal it automatically.
 const unlockAt=new Date('2027-01-01T00:00:00+05:30').getTime();
-const countdownGate=document.getElementById('countdown-gate');
-function updateNewYearCountdown(){
+function tick(){
  const remaining=unlockAt-Date.now();
- if(remaining<=0){
-  document.body.classList.add('unlocked');
-  if(countdownGate)countdownGate.setAttribute('aria-hidden','true');
-  return;
- }
- const hours=Math.floor(remaining/3600000);
- const minutes=Math.floor((remaining%3600000)/60000);
- const seconds=Math.floor((remaining%60000)/1000);
- document.getElementById('cd-hours').textContent=String(hours).padStart(2,'0');
- document.getElementById('cd-minutes').textContent=String(minutes).padStart(2,'0');
- document.getElementById('cd-seconds').textContent=String(seconds).padStart(2,'0');
+ if(remaining<=0){window.location.replace('main.html');return;}
+ document.getElementById('hours').textContent=String(Math.floor(remaining/3600000)).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(Math.floor((remaining%3600000)/60000)).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(Math.floor((remaining%60000)/1000)).padStart(2,'0');
 }
-updateNewYearCountdown();
-const countdownInterval=window.setInterval(()=>{
- updateNewYearCountdown();
- if(Date.now()>=unlockAt)window.clearInterval(countdownInterval);
-},250);
-
-const starRoot=document.getElementById('stars');
-let seed=2027;function random(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
-for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=(random()*100)+'%';s.style.top=(random()*100)+'%';s.style.animationDelay=(random()*5)+'s';s.style.animationDuration=(3+random()*5)+'s';starRoot.appendChild(s)}
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.16});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.getElementById('begin').addEventListener('click',()=>{
- const player=document.getElementById('music-player');
- if(!player.dataset.started){
-  const audio=document.createElement('audio');
-  audio.id='journey-audio';
-  audio.src='vidssave.com until I found you 128KBPS.mp3';
-  audio.preload='auto';
-  audio.loop=true;
-  audio.volume=0.42;
-  player.appendChild(audio);
-  player.dataset.started='true';
-  audio.play().catch(()=>{player.dataset.started='';audio.remove();});
- }
- document.querySelectorAll('section')[1].scrollIntoView({behavior:'smooth'});
-});
-
-
-const journey=document.getElementById('journey');
-const world=document.getElementById('journey-world');
-const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function moveJourney(){
- if(!journey||!world)return;
- const total=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
- const progress=Math.max(0,Math.min(1,window.scrollY/total));
- if(reduceMotion){world.style.setProperty('--camera-y','0px');world.style.setProperty('--camera-scale','1');return}
- const travel=window.innerHeight*.34;
- world.style.setProperty('--camera-y',(-progress*travel)+'px');
- world.style.setProperty('--camera-scale',(1+progress*.78).toFixed(3));
-}
-window.addEventListener('scroll',moveJourney,{passive:true});
-window.addEventListener('resize',moveJourney);
-moveJourney();
-
-document.getElementById('again').addEventListener('click',()=>{
- const shower=document.getElementById('wish-shower');
- shower.replaceChildren();
- const star=document.createElement('i');
- star.className='shooting-star';
- // Pick a fresh launch point on every tap, keeping the meteor inside the sky.
- star.style.left=(72+Math.random()*20)+'%';
- // Keep the complete flight in the upper sky, well clear of the couple.
- star.style.top=(3+Math.random()*8)+'%';
- // Random gentle diagonal angle, always travelling down and towards the left.
- const angle=(32+Math.random()*13)*Math.PI/180;
- const distance=window.innerWidth*0.68;
- star.style.setProperty('--travel-x',(-Math.cos(angle)*distance)+'px');
- star.style.setProperty('--travel-y',(Math.sin(angle)*distance)+'px');
- // Rotate the whole meteor so its tail sits diagonally behind the moving head.
- star.style.setProperty('--star-rotation',(-angle*180/Math.PI)+'deg');
- shower.appendChild(star);
- window.setTimeout(()=>star.remove(),1450);
-});
-
-</script></body></html>
+tick();
+const timer=setInterval(()=>{tick();if(Date.now()>=unlockAt)clearInterval(timer);},250);
+</script>
+</body>
+</html>
